@@ -1,0 +1,83 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// android/app/build.gradle
+// Torque Browser — Android Build Configuration
+//
+// GeckoView Beta yahan include hoga.
+// geckoview-beta = stable features + recent performance improvements
+// geckoview-nightly se zyada reliable hai production ke liye.
+// ─────────────────────────────────────────────────────────────────────────────
+
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+android {
+    namespace "com.torque"
+    compileSdk 34
+    ndkVersion "26.1.10909125"
+
+    defaultConfig {
+        applicationId "com.torque.browser"
+        minSdk 26           // GeckoView Beta ke liye minimum Android 8.0 (Oreo) required
+        targetSdk 34
+        versionCode 1
+        versionName "0.1.0-mvp"
+
+        // GeckoView sirf ARM64 + x86_64 support karta hai
+        // Ye filter karna build size kam karta hai
+        ndk {
+            abiFilters "arm64-v8a", "x86_64"
+        }
+    }
+
+    buildTypes {
+        debug {
+            // Debug builds mein remote debugging allow karo (Chrome DevTools)
+            buildConfigField "boolean", "DEBUG_GECKO", "true"
+        }
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            buildConfigField "boolean", "DEBUG_GECKO", "false"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+// ─── Maven Repositories ──────────────────────────────────────────────────────
+// GeckoView Mozilla Maven se aata hai — Google Maven nahi
+repositories {
+    maven {
+        // Mozilla ka official GeckoView Maven repository
+        url "https://maven.mozilla.org/maven2/"
+    }
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    // ─── React Native ────────────────────────────────────────────────────────
+    implementation("com.facebook.react:react-android")
+    implementation("com.facebook.react:hermes-android")
+
+    // ─── GeckoView Beta ──────────────────────────────────────────────────────
+    // SpiderMonkey JS engine yahan bundled aata hai — alag install ki zarurat nahi
+    // geckoview-beta = latest stable + performance updates
+    // Version format: [geckoview_version] (match karo latest stable se)
+    implementation("org.mozilla.geckoview:geckoview-beta:126.0.20240521160414")
+
+    // ─── Kotlin Standard Library ─────────────────────────────────────────────
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:1.9.24")
+
+    // ─── AndroidX Core ───────────────────────────────────────────────────────
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+}

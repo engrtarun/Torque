@@ -1,0 +1,38 @@
+﻿////////////////
+
+
+Tarun 
+BCA , CGPA 8 , leetcode 300+
+Languages & Core:
+HTML5, CSS3, JavaScript, TypeScript (Advanced), Python, Tailwind CSS
+​Frameworks & Libraries:
+React, Next.js , NextAuth.js, React Native, Node.js, Express
+​Databases, ORM & AI Data:
+MongoDB, MongoDB Vector Search (RAG), PostgreSQL, Prisma ORM, MySQL, SQL Basics,
+json , xml , yml, ajax, json5
+​Tools, DevOps & Design:
+AWS medium, Docker, Git/GitHub,  NPM  , Figma (Basics), VS Code (Advanced), ADB (Android Debugging Bridge Advanced)
+​AI & Automation:
+LLM API Integration (OpenAI/Gemini), LangChain (AI Agents), Ai Context Engeneering, AI Prompt Engineering, Deployment (Netlify, Cloudflare), Dialogflow CX, Vercel AI SDK , Agentic Engineering 
+
+Ultra extra 
+Zod in ts, tRPC , CSV, meta ads
+
+Dont count >> aptitude 
+
+Automation testaing aabhi fix nahi h kon sa?
+
+
+//////////////
+
+
+2. AI Data Annotation (AI ko Padhana)
+Aaj kal AI companies (jaise OpenAI, Google, Anthropic) ko apne AI models ko train karne ke liye insanon ki zaroorat hoti hai. Wo coding nahi dhoodh rahe, wo bas aise log dhoodh rahe hain jo English samajh sakein aur AI ke answers ko check kar sakein (Isse Data Annotation ya Prompt Evaluation kehte hain).
+* Platforms: Outlier.ai, Alignerr, DataAnnotation.tech, ya RemoTasks.
+* Kaam kya hota hai: AI ne do tarike ke answers diye, tumhe padh kar batana hai ki kaunsa behtar hai aur kyun. Kyunki tum BCA ke student ho, tum basic technical prompts ko aaram se evaluate kar sakte ho.
+* Paisa: Ye platforms hourly pay karte hain (dollar me). Agar tum select ho gaye, toh part-time kaam karke bhi mahine ka ₹10,000-₹15,000 aaram se nikal jata hai, aur ye koi "cheap" ya chhota kaam nahi hai, pure tech companies ka kaam hai.
+3. Website & App Beta Testing
+Badi companies apna app ya website launch karne se pehle unhe real logo se test karwati hain takis bugs (kamiyan) dhoodhi ja sakein. Iske liye koi coding nahi chahiye, bas dhyan se app use karna aana chahiye.
+* Platforms: uTest.com ya Test IO.
+* Kaam kya hota hai: Wo tumhe ek nayi shopping website ka link denge aur kahenge, "Isme kuch order karne ki koshish karo aur dekho kahi button toot toh nahi raha." Agar tumhe koi bug mil gaya, toh uski report banani hoti hai.
+* Paisa: Ek-ek valid bug dhoodhne ka ₹400 se lekar ₹2,000 tak milta hai. uTest par unki free "Testing Academy" hai, use 3 din me poora karo aur real projects par kaam shuru karo. Isse tumhara web dev ka dimaag bhi khulega.

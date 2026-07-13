@@ -1,0 +1,64 @@
+{
+  "compilerOptions": {
+    // ─── Target & Module ─────────────────────────────────────────────────────
+    // ES2022 = modern JS features (optional chaining, nullish coalescing etc.)
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+
+    // ─── React Native specific ────────────────────────────────────────────────
+    "jsx": "react-native",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+
+    // ─── TypeScript Strictness (Advanced TypeScript — CGPA ke anusar) ─────────
+    "strict": true,                    // Strict null checks, strict function types
+    "noImplicitAny": true,             // 'any' type explicitly likhna padega
+    "noImplicitReturns": true,         // Saare code paths return karein
+    "noUnusedLocals": true,            // Unused variables = error
+    "noUnusedParameters": true,        // Unused function params = error
+    "exactOptionalPropertyTypes": true, // Optional props strictly typed
+    "noFallthroughCasesInSwitch": true, // Switch case fallthrough prevent
+
+    // ─── Path Aliases (@ = src/) ─────────────────────────────────────────────
+    // Usage: import TorqueGecko from '@/native/TorqueGeckoModule'
+    "baseUrl": ".",
+    "paths": {
+      "@/*":            ["src/*"],
+      "@components/*":  ["src/components/*"],
+      "@hooks/*":       ["src/hooks/*"],
+      "@services/*":    ["src/services/*"],
+      "@native/*":      ["src/native/*"],
+      "@theme/*":       ["src/theme/*"],
+      "@utils/*":       ["src/utils/*"]
+    },
+
+    // ─── Output ───────────────────────────────────────────────────────────────
+    "outDir":            "./dist",
+    "rootDir":           ".",
+    "declaration":       true,
+    "declarationMap":    true,
+    "sourceMap":         true,
+    "skipLibCheck":      true,   // node_modules type errors skip karo
+    "resolveJsonModule": true,   // JSON files import kar sako
+
+    // ─── Decorators (future use — LangChain integration mein) ────────────────
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata":  true
+  },
+
+  "include": [
+    "src/**/*",
+    "App.tsx",
+    "index.js"
+  ],
+
+  "exclude": [
+    "node_modules",
+    "android",
+    "ios",
+    "dist",
+    "__tests__"
+  ]
+}
