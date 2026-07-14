@@ -5,7 +5,9 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "lib": ["ES2022"],
+    // 'dom' add kiya taaki console, URL, etc. globally recognized rahein
+    // React Native ka runtime ye sab provide karta hai at runtime
+    "lib": ["ES2022", "dom"],
 
     // ─── React Native specific ────────────────────────────────────────────────
     "jsx": "react-native",
@@ -23,6 +25,9 @@
 
     // ─── Path Aliases (@ = src/) ─────────────────────────────────────────────
     // Usage: import TorqueGecko from '@/native/TorqueGeckoModule'
+    // TS 5.x mein baseUrl deprecated hua — valid value hai "5.0" (not "6.0")
+    // "6.0" tab valid hoga jab TypeScript 6 release ho
+    "ignoreDeprecations": "5.0",
     "baseUrl": ".",
     "paths": {
       "@/*":            ["src/*"],

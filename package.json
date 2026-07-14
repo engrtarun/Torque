@@ -65,7 +65,7 @@
     "eslint": "^8.57.0",
     "prettier": "^3.3.2",
 
-    "@testing-library/react-native": "^12.5.1",
+    "@testing-library/react-native": "12.5.1",
     "jest": "^29.7.0",
     "babel-jest": "^29.7.0",
 
@@ -74,11 +74,26 @@
   },
 
   "jest": {
-    "preset": "react-native",
+    "haste": {
+      "defaultPlatform": "android",
+      "platforms": ["android", "ios", "native"]
+    },
     "moduleFileExtensions": ["ts", "tsx", "js", "jsx", "json", "node"],
+    "testEnvironment": "node",
+    "transform": {
+      "^.+\\.(js|jsx|ts|tsx)$": "babel-jest"
+    },
     "transformIgnorePatterns": [
       "node_modules/(?!(react-native|@react-native|nativewind|expo-gl|three|@react-three)/)"
-    ]
+    ],
+    "moduleNameMapper": {
+      "^@hooks/(.*)$": "<rootDir>/src/hooks/$1",
+      "^@components/(.*)$": "<rootDir>/src/components/$1",
+      "^@native/(.*)$": "<rootDir>/src/native/$1",
+      "^@theme/(.*)$": "<rootDir>/src/theme/$1",
+      "^@utils/(.*)$": "<rootDir>/src/utils/$1",
+      "^@/(.*)$": "<rootDir>/src/$1"
+    }
   },
 
   "engines": {
