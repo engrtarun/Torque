@@ -1,0 +1,19 @@
+{"_e":"root:init","_t":1784211556068,"format":"v0-jsonl","version":"57.0.8"}
+{"_e":"env:mode","_t":1784211556071,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1784211556081,"mode":"development","files":[],"env":{}}
+{"_e":"devserver:start","_t":1784211557602,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../..\\..\\app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1784211560392,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"expo:dev-tools-plugin:load","_t":1784211565224,"plugins":[]}
+{"_e":"metro:instantiate","_t":1784211590722,"atlas":false,"workers":6,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1784211598757,"id":"1","platform":"web","environment":null,"entry":"index.js"}
+{"_e":"metro:bundling:progress","_t":1784211598759,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1784211598778,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:failed","_t":1784211602507,"id":"1","message":"index.js: [BABEL] C:\\Users\\pocot\\Torque\\index.js: .plugins is not a valid Plugin property","importStack":null,"filename":null,"targetModuleName":null,"originModulePath":null}
+{"_e":"metro:bundling:started","_t":1784211610796,"id":"3","platform":"web","environment":null,"entry":"index.js"}
+{"_e":"metro:bundling:progress","_t":1784211610799,"id":"3","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1784211610865,"id":"3","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:failed","_t":1784211610953,"id":"3","message":"index.js: [BABEL] C:\\Users\\pocot\\Torque\\index.js: .plugins is not a valid Plugin property","importStack":null,"filename":null,"targetModuleName":null,"originModulePath":null}
+{"_e":"metro:bundling:started","_t":1784211773935,"id":"4","platform":"web","environment":null,"entry":"index.js"}
+{"_e":"metro:bundling:progress","_t":1784211773938,"id":"4","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1784211773957,"id":"4","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:failed","_t":1784211774635,"id":"4","message":"index.js: [BABEL] C:\\Users\\pocot\\Torque\\index.js: .plugins is not a valid Plugin property","importStack":null,"filename":null,"targetModuleName":null,"originModulePath":null}
