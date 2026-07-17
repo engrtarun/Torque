@@ -24,15 +24,43 @@ if (Platform.OS !== 'android') {
 // ─── Native Module Extract ────────────────────────────────────────────────────
 // React Native bridge se Kotlin module ko grab karo
 // Ye wahi TorqueGeckoModule class hai jo Kotlin mein define hai
-const { TorqueGeckoModule: _NativeModule } = NativeModules;
+let _NativeModule = NativeModules.TorqueGeckoModule;
 
-if (!_NativeModule) {
+const IS_WEB = Platform.OS === 'web';
+
+if (IS_WEB) {
+  // Mock module for Web Preview to avoid crash
+  _NativeModule = {
+    initSession: async () => {},
+    loadURL: async () => {},
+    goBack: async () => {},
+    goForward: async () => {},
+    reload: async () => {},
+    stopLoading: async () => {},
+    getNavigationState: async () => ({
+      canGoBack: false,
+      canGoForward: false,
+      currentUrl: 'https://torque.web.mock',
+      title: 'Torque Web Preview',
+      progress: 1.0,
+      sessionState: 'loaded',
+      securityInfo: { isSecure: true, host: 'torque.web.mock' }
+    }),
+    findInPage: async () => 0,
+    evaluateJavaScript: async () => null,
+    captureScreenshot: async () => '',
+    destroySession: async () => {},
+    setTrackingProtection: async () => {},
+    toggleReaderMode: async () => {},
+  };
+} else if (!_NativeModule) {
   throw new Error(
     '[TorqueGecko] ❌ Native module link nahi hua!\n' +
     'Fix: `npx react-native run-android` se rebuild karo.\n' +
     'Ya check karo: android/app/src/main/java/com/torque/TorqueGeckoPackage.kt'
   );
 }
+
 
 // ═══════════════════════════════════════════════════════════════════════════
 // TYPE DEFINITIONS — Advanced TypeScript (CGPA file ke anusar)
@@ -195,7 +223,9 @@ export interface ITorqueGeckoModule {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /** GeckoView events sunne ke liye EventEmitter instance */
-export const GeckoEventEmitter = new NativeEventEmitter(_NativeModule);
+export const GeckoEventEmitter = IS_WEB 
+  ? { addListener: () => ({ remove: () => {} }) } as unknown as NativeEventEmitter
+  : new NativeEventEmitter(_NativeModule);
 
 /**
  * GeckoView event listener lagao

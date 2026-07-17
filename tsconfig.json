@@ -1,69 +1,68 @@
 {
   "compilerOptions": {
-    // ─── Target & Module ─────────────────────────────────────────────────────
-    // ES2022 = modern JS features (optional chaining, nullish coalescing etc.)
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    // 'dom' add kiya taaki console, URL, etc. globally recognized rahein
-    // React Native ka runtime ye sab provide karta hai at runtime
-    "lib": ["ES2022", "dom"],
-
-    // ─── React Native specific ────────────────────────────────────────────────
+    "lib": [
+      "ES2022",
+      "dom"
+    ],
     "jsx": "react-native",
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
-
-    // ─── TypeScript Strictness (Advanced TypeScript — CGPA ke anusar) ─────────
-    "strict": true,                    // Strict null checks, strict function types
-    "noImplicitAny": true,             // 'any' type explicitly likhna padega
-    "noImplicitReturns": true,         // Saare code paths return karein
-    "noUnusedLocals": true,            // Unused variables = error
-    "noUnusedParameters": true,        // Unused function params = error
-    "exactOptionalPropertyTypes": true, // Optional props strictly typed
-    "noFallthroughCasesInSwitch": true, // Switch case fallthrough prevent
-
-    // ─── Path Aliases (@ = src/) ─────────────────────────────────────────────
-    // Usage: import TorqueGecko from '@/native/TorqueGeckoModule'
-    // TS 5.x mein baseUrl deprecated hua — valid value hai "5.0" (not "6.0")
-    // "6.0" tab valid hoga jab TypeScript 6 release ho
+    "strict": true,
+    "noImplicitAny": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": true,
+    "noFallthroughCasesInSwitch": true,
     "ignoreDeprecations": "5.0",
     "baseUrl": ".",
     "paths": {
-      "@/*":            ["src/*"],
-      "@components/*":  ["src/components/*"],
-      "@hooks/*":       ["src/hooks/*"],
-      "@services/*":    ["src/services/*"],
-      "@native/*":      ["src/native/*"],
-      "@theme/*":       ["src/theme/*"],
-      "@utils/*":       ["src/utils/*"]
+      "@/*": [
+        "src/*"
+      ],
+      "@components/*": [
+        "src/components/*"
+      ],
+      "@hooks/*": [
+        "src/hooks/*"
+      ],
+      "@services/*": [
+        "src/services/*"
+      ],
+      "@native/*": [
+        "src/native/*"
+      ],
+      "@theme/*": [
+        "src/theme/*"
+      ],
+      "@utils/*": [
+        "src/utils/*"
+      ]
     },
-
-    // ─── Output ───────────────────────────────────────────────────────────────
-    "outDir":            "./dist",
-    "rootDir":           ".",
-    "declaration":       true,
-    "declarationMap":    true,
-    "sourceMap":         true,
-    "skipLibCheck":      true,   // node_modules type errors skip karo
-    "resolveJsonModule": true,   // JSON files import kar sako
-
-    // ─── Decorators (future use — LangChain integration mein) ────────────────
+    "outDir": "./dist",
+    "rootDir": ".",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
     "experimentalDecorators": true,
-    "emitDecoratorMetadata":  true
+    "emitDecoratorMetadata": true
   },
-
   "include": [
     "src/**/*",
     "App.tsx",
     "index.js"
   ],
-
   "exclude": [
     "node_modules",
     "android",
     "ios",
     "dist",
     "__tests__"
-  ]
+  ],
+  "extends": "expo/tsconfig.base"
 }

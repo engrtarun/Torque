@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Torque",
+    "slug": "torque",
+    "android": {
+      "package": "com.torque"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
