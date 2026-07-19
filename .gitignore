@@ -6,3 +6,9 @@ node_modules/
 .claude/.simplify-ignore-cache/
 .claude/sdd-cache/
 evals/results/
+.expo/
+playwright-report/
+test-results/
+dist/
+build/
+coverage/
