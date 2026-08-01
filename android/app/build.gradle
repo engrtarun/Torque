@@ -72,7 +72,7 @@ dependencies {
     // SpiderMonkey JS engine yahan bundled aata hai — alag install ki zarurat nahi
     // geckoview-beta = latest stable + performance updates
     // Version format: [geckoview_version] (match karo latest stable se)
-    implementation("org.mozilla.geckoview:geckoview-beta:126.0.20240521160414")
+    implementation("org.mozilla.geckoview:geckoview-beta:126.0.20240503091735")
 
     // ─── Kotlin Standard Library ─────────────────────────────────────────────
     implementation("org.jetbrains.kotlin:kotlin-stdlib:1.9.24")
@@ -81,3 +81,12 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
 }
+
+configurations.all {
+    resolutionStrategy {
+        force "androidx.core:core-ktx:1.13.1"
+        force "androidx.core:core:1.13.1"
+    }
+}
+
+apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
