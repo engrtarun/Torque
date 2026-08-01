@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: torque-metro
+  labels:
+    app: torque
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: torque
+  template:
+    metadata:
+      labels:
+        app: torque
+    spec:
+      containers:
+      - name: torque-metro
+        image: torque:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8081
+        env:
+        - name: NODE_ENV
+          value: "development"
